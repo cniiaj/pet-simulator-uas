@@ -1,83 +1,68 @@
-const express = require('express');
-const { Sequelize, DataTypes } = require('sequelize');
-const cors = require('cors');
-const path = require('path');
+const express = require("express");
+const { Sequelize, DataTypes } = require("sequelize");
+const cors = require("cors");
+const path = require("path");
 
-const app = express(); // Harus didefinisikan sebelum app.use
+const app = express();
 
-// Gunakan salah satu saja, ini yang paling lengkap
-app.use(cors({
-  origin: '*',
-  methods: ['GET', 'POST', 'PUT', 'DELETE']
-}));
 
+app.use(cors());
 app.use(express.json());
 
-const folderSekarang = process.cwd();
-app.use(express.static(folderSekarang)); 
 
-app.get('/', (req, res) => {
-  res.sendFile(path.join(folderSekarang, 'index.html'));
-});
+app.set("view engine", "ejs");
+app.set("views", path.join(__dirname, "views"));
 
-// Database Setup
+
+app.use(express.static(path.join(__dirname, "public")));
+
+
 const sequelize = new Sequelize({
-  dialect: 'sqlite',
-  storage: path.join(folderSekarang, 'pet_database.sqlite'),
-  logging: false 
+  dialect: "sqlite",
+  storage: path.join(__dirname, "pet_database.sqlite"),
+  logging: false,
 });
 
-const PetModel = sequelize.define('Pet', {
+const PetModel = sequelize.define("Pet", {
   name: { type: DataTypes.STRING, primaryKey: true },
   type: DataTypes.STRING,
   happiness: { type: DataTypes.INTEGER, defaultValue: 50 },
   hunger: { type: DataTypes.INTEGER, defaultValue: 50 },
   energy: { type: DataTypes.INTEGER, defaultValue: 50 },
   bladder: { type: DataTypes.INTEGER, defaultValue: 0 },
-  power: { type: DataTypes.INTEGER, defaultValue: 0 }
+  power: { type: DataTypes.INTEGER, defaultValue: 0 },
 });
 
-// --- API ROUTES ---
 
-app.get('/api/pets', async (req, res) => {
+app.get("/", (req, res) => {
+  
+  res.render("index", { owner: "Anastasya" }); 
+});
+
+app.get("/api/pets", async (req, res) => {
   const pets = await PetModel.findAll();
   res.json(pets);
 });
 
-app.post('/api/pets', async (req, res) => {
+app.post("/api/pets", async (req, res) => {
   try {
-    const newPet = await PetModel.create(req.body);
-    res.json(newPet);
-  } catch (err) { res.status(400).json({ error: "Gagal membuat pet" }); }
-});
-
-app.put('/api/pets/:name', async (req, res) => {
-  try {
-    await PetModel.update(req.body, { where: { name: req.params.name } });
-    res.json({ success: true });
-  } catch (err) { res.status(500).json({ error: err.message }); }
-});
-
-app.delete('/api/pets/:name', async (req, res) => {
-  try {
-    // SUDAH DIPERBAIKI: Menggunakan PetModel
-    const hasil = await PetModel.destroy({
-      where: { name: req.params.name } 
-    });
-
-    if (hasil === 0) {
-      return res.status(404).json({ message: "Pet tidak ditemukan" });
-    }
-    res.json({ message: "Berhasil dihapus!" });
-  } catch (error) {
-    res.status(500).json({ error: error.message });
+    const pet = await PetModel.create(req.body);
+    res.json(pet);
+  } catch (err) {
+    res.status(400).json({ error: "Gagal membuat pet" });
   }
 });
 
-// Jalankan Server
+app.get('/', (req, res) => {
+    res.render('index'); 
+});
+
 sequelize.sync().then(() => {
-  app.listen(3000, () => {
-    console.log("✅ SERVER AKTIF!");
-    console.log("🔗 Buka: http://localhost:3000");
+  const PORT = 3000;
+  app.listen(PORT, () => {
+    console.log("=======================================");
+    console.log(`✅ SERVER AKTIF DI PORT ${PORT}`);
+    console.log(`🔗 Link: http://localhost:${PORT}`);
+    console.log("=======================================");
   });
 });
