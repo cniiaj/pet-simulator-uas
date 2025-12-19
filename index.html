@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyek Besar Pet Sim</title>
+  
+</head>
+<style>
+  body {
+    font-family: "Poppins", sans-serif;
+    background-image: url("https://cdn.grapesjs.com/workspaces/cmj878hzx1ijpqi2abwnl96fg/assets/7b38298d-8b3c-40e7-9038-02dc90977155__light-mode.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  h1 {
+    font-family:Arial Black, Gadget, sans-serif;
+    text-align: center;
+    color: white
+    
+  }
+
+  h1 {
+  letter-spacing: 2px;
+  text-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+
+  .container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+  }
+
+  .pet-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    padding: 16px;
+    width: 260px;
+    text-align: center;
+  }
+
+  .pet-card h2 {
+    margin-top: 0;
+  }
+
+  button {
+    margin: 4px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  button:hover {
+    opacity: 0.85;
+  }
+
+  .eat {
+    background: #ffd166;
+  }
+
+  .play {
+    background: #06d6a0;
+    color: white;
+  }
+
+  .sleep {
+    background: #118ab2;
+    color: white;
+  }
+
+  .add-form {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  select,
+  input {
+    padding: 6px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+  }
+
+  .bar {
+  background: #eee;
+  border-radius: 10px;
+  overflow: hidden;
+  height: 18px;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.bar-text {
+  position: absolute;
+  width: 100%;
+  top: 0;
+  left: 0;
+  font-size: 11px;
+  text-align: center;
+  line-height: 18px;
+  font-weight: 600;
+  color: #333;
+  pointer-events: none;
+}
+
+
+  .bar-inner {
+    height: 100%;
+    transition: width 0.5s;
+  }
+
+  .hunger {
+    background: #ef476f;
+  }
+
+  .happiness {
+    background: #06d6a0;
+  }
+
+  .energy {
+    background: #118ab2;
+  }
+
+  .bladder {
+  background: #ffd166;
+}
+
+.hunt {
+  background: #8338ec;
+  color: white;
+}
+
+.toilet {
+  background: #ffbe0b;
+}
+
+.notice {
+  font-size: 12px;
+  color: #555;
+  margin-bottom: 6px;
+}
+
+.notice.success {
+  color: #06d6a0;
+}
+
+.notice.fail {
+  color: #ef476f;
+}
+
+
+  .add-btn {
+  background: #ffffff;
+  border: 1px solid #ccc;
+  font-weight: 600;
+}
+
+.add-btn:hover {
+  background: #4a5351;
+  color: white;
+  transform: translateY(-1px);
+}
+
+.release {
+  background: #ef476f;
+  color: white;
+}
+
+.pet-img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  margin: 8px auto;
+}
+
+body.dark {
+  background-image:url(https://cdn.grapesjs.com/workspaces/cmj878hzx1ijpqi2abwnl96fg/assets/2396a07b-105d-4cbe-aebf-736cabafdd31__dark-mode.jpg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+body.dark h1 {
+  color: #f1f1f1;
+}
+
+body.dark .pet-card {
+  background: #1b1b1b;
+  color: #f1f1f1;
+}
+
+body.dark .bar {
+  background: #333;
+}
+
+body.dark .bar-text {
+  color:#fff;
+}
+
+body.dark input,
+body.dark select {
+  background: #222;
+  color: #fff;
+  border: 1px solid #555;
+}
+
+body.dark .add-btn {
+  background: #222;
+  color: #fff;
+  border: 1px solid #555;
+
+}
+
+body.dark .notice {
+  color: #ccc;
+}
+
+#toggleDark {
+  background: #222;
+  color: white;
+}
+
+body.dark #toggleDark {
+  background: #eee;
+  color: #111;
+}
+
+.arena {
+  max-width: 900px;
+  margin: 40px auto;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.arena h2, 
+.arena h3 {
+  text-align: center;
+  margin-top: 20px;
+}
+
+#trainingList,
+#battleLogs {
+  list-style: none;
+  padding: 0;
+}
+
+#trainingList li,
+#battleLogs li {
+  background: #f1f1f1;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+#trainingList li:hover {
+  background: #535857;
+  color: white;
+}
+
+body.dark .arena {
+  background: #1b1b1b;
+  color: white;
+}
+
+body.dark #trainingList li,
+body.dark #battleLogs li {
+  background: #333;
+}
+
+.arena {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.arena-box {
+  width: 280px;
+  background: rgba(255,255,255,0.9);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+body.dark .arena-box {
+  background: #222;
+}
+
+.arena-box.logs {
+  width: 100% !important;
+}
+
+.arena {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+
+.arena-box {
+  flex: 1 1 45%;
+  min-width: 300px;
+}
+
+.arena-box.logs {
+  flex: 1 1 100%;
+}
+
+
+
+#battleLogs li {
+  word-break: break-word;
+}
+
+.page-container {
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+.hero {
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.start-btn {
+  padding: 20px 50px;
+  font-size: 24px;
+  background: #06d6a0;
+  color: white;
+  border-radius: 50px;
+  font-weight: bold;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+
+.nav-menu {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.nav-btn {
+  background: #118ab2;
+  color: white;
+  padding: 10px 20px;
+  font-weight: 600;
+}
+
+.battle-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.battle-btn {
+  width: 100%;
+  background: #ef476f;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.nav-menu {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  background: #118ab2;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.nav-btn:hover {
+  background: #073b4c;
+  transform: translateY(-2px);
+}
+
+</style>
+<body>
+  <div id="pageStart" class="page-container">
+    <div class="hero">
+      <h1>🐾 Pet Simulator: Forest 🐾</h1>
+      <button id="btnStartGame" class="start-btn">START GAME</button>
+    </div>
+  </div>
+
+  <div id="pageMain" class="page-container" style="display: none;">
+    <h1>🐾 My Forest Pets 🐾</h1>
+    <div class="nav-menu">
+  <button onclick="showPage('pageStart')" class="nav-btn">🏠 Back to Main Menu</button>
+  <button onclick="showPage('pageArena')" class="nav-btn">🏟️ Go to Arena</button>
+  <button id="toggleDark" class="nav-btn">🌙 Dark Mode</button>
+</div>
+
+    <div class="add-form">
+      <input type="text" id="petName" placeholder="Pet name" />
+      <select id="petType">
+        <option value="Snake">Snake</option>
+        <option value="Tiger">Tiger</option>
+        <option value="Monkey">Monkey</option>
+      </select>
+      <button id="addPet" class="add-btn">Add Pet</button>
+    </div>
+    <div class="container" id="petContainer"></div>
+  </div>
+
+  <div id="pageArena" class="page-container" style="display: none;">
+    <h1>🏟️ Global Arena 🏟️</h1>
+    <div class="nav-menu">
+  <button onclick="showPage('pageMain')" class="nav-btn">🏡 Back to Home</button>
+  <button onclick="showPage('pageStart')" class="nav-btn">🏠 Back to Main Menu</button>
+</div>
+
+    <div class="arena">
+      <div class="arena-box">
+        <h2>🏟️ Training Arena</h2>
+        <ul id="trainingList"></ul>
+      </div>
+
+      <div class="arena-box">
+        <h2>⚔️ Battle Arena</h2>
+        <div class="battle-controls">
+          <select id="battleA"></select>
+          <span>VS</span>
+          <select id="battleB"></select>
+        </div>
+        <button id="startBattle" class="battle-btn">BATTLE!</button>
+      </div>
+
+      <div class="arena-box logs">
+        <h2>📜 Battle Logs</h2>
+        <ul id="battleLogs"></ul>
+      </div>
+    </div>
+  </div>
+</body>
+
+  <script>
+
+
+function showPage(pageId) {
+
+  document.querySelectorAll('.page-container').forEach(page => {
+    page.style.display = 'none';
+  });
+
+  document.getElementById(pageId).style.display = 'block';
+  
+  
+  if(pageId === 'pageArena') {
+    refreshArena();
+  }
+}
+
+
+document.getElementById('btnStartGame').onclick = () => {
+  showPage('pageMain');
+};
+    const pets = [];
+
+    class Pet {
+  constructor(name, happiness, hunger, energy, bladder) {
+    this.name = name;
+    this.happiness = 50;
+    this.hunger = 50;
+    this.energy = 50;
+    this.bladder = 0;
+  }
+
+  clamp() {
+  this.happiness = Math.max(0, Math.min(100, this.happiness));
+  this.hunger = Math.max(0, Math.min(100, this.hunger));
+  this.energy = Math.max(0, Math.min(100, this.energy));
+  this.bladder = Math.max(0, Math.min(100, this.bladder));
+}
+
+  eat() {
+    this.hunger -= 5;
+    this.energy += 5;
+    this.clamp();
+  }
+
+  play() {
+    this.happiness += 10;
+    this.energy -= 10;
+    this.hunger += 10;
+    this.clamp();
+  }
+
+  sleep() {
+    this.energy += 20;
+    this.happiness -= 5;
+    this.clamp();
+  }
+
+  toilet() {
+  this.bladder = 0;
+  this.happiness += 3;
+  this.clamp();
+}
+
+  
+  tick() {
+  this.hunger += 1;
+  this.energy -= 1;
+  this.happiness -= 1;
+  this.bladder += 2; 
+
+  if (this.bladder > 80) {
+    this.happiness -= 2; 
+  }
+
+  this.clamp();
+}
+
+async hunt() {
+  try {
+    const result = await searchMagicFood(this.name);
+
+    this.hunger -= 50;
+    this.energy -= 15;
+    this.bladder += 15;
+
+    this.clamp();
+
+    return { success: true, message: result.message };
+  } catch (error) {
+    this.hunger += 10;
+    this.energy -= 15;
+    this.clamp();
+
+    return { success: false, message: error };
+  }
+}
+
+
+
+}
+
+Pet.prototype.power = 0;
+Pet.prototype.inTrainingArena = false;
+
+
+class Snake extends Pet {
+  image = "https://cdn.grapesjs.com/workspaces/cmj878hzx1ijpqi2abwnl96fg/assets/4b6fbeb7-6c08-4856-9d36-d79b33fc28d7__snake-icon-.png";
+  sound() {
+    return "HISSS 🐍";
+  }
+}
+
+class Tiger extends Pet {
+  image = "https://cdn.grapesjs.com/workspaces/cmj878hzx1ijpqi2abwnl96fg/assets/06dc7dfe-af14-4144-8cfc-aeb3ca21a45a__tiger-icon.png";
+  sound() {
+    return "RAWR 🐯";
+  }
+}
+
+class Monkey extends Pet {
+  image = "https://cdn.grapesjs.com/workspaces/cmj878hzx1ijpqi2abwnl96fg/assets/2016fb29-b2a0-4063-bdcc-3231d5ddf819__monkey-icon.png";
+  sound() {
+    return "UU AA 🐒";
+  }
+}
+
+
+const petContainer = document.getElementById("petContainer");
+const addPetBtn = document.getElementById("addPet");
+
+
+addPetBtn.addEventListener("click", async () => {
+  const nameInput = document.getElementById("petName");
+  const name = nameInput.value;
+  const type = document.getElementById("petType").value;
+
+  if (!name) return alert("Pet name required!");
+
+  let pet;
+  if (type === "Snake") pet = new Snake(name);
+  else if (type === "Tiger") pet = new Tiger(name);
+  else if (type === "Monkey") pet = new Monkey(name);
+
+  pets.push(pet);
+  renderPet(pet);
+  nameInput.value = ""; 
+
+  try {
+    const response = await fetch('http://localhost:3000/api/pets', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ 
+        name: name, 
+        type: type,
+        happiness: pet.happiness,
+        hunger: pet.hunger,
+        energy: pet.energy
+      })
+    });
+
+    if (response.ok) {
+      console.log("✅ Berhasil simpan ke Sequelize!");
+    }
+  } catch (error) {
+    console.warn("⚠️ Database tidak terhubung, tapi pet tetap muncul di layar.");
+  }
+});
+
+
+
+
+function renderPet(pet) {
+  const card = document.createElement("div");
+  card.className = "pet-card";
+
+  
+
+  card.innerHTML = `
+  <img src="${pet.image}" class="pet-img" alt="${pet.name}">
+  <h2>${pet.name}</h2>
+<p>${pet.sound()}</p>
+<p class="notice">Ready to hunt!</p>
+
+
+  <small>Hunger🍽️</small>
+  <div class="bar">
+    <div class="bar-inner hunger"></div>
+    <span class="bar-text"></span>
+  </div>
+
+  <small>Happiness🙂</small>
+  <div class="bar">
+    <div class="bar-inner happiness"></div>
+    <span class="bar-text"></span>
+  </div>
+
+  <small>Energy⚡</small>
+  <div class="bar">
+    <div class="bar-inner energy"></div>
+    <span class="bar-text"></span>
+  </div>
+
+  <small>Bladder🚽</small>
+<div class="bar">
+  <div class="bar-inner bladder"></div>
+  <span class="bar-text"></span>
+</div>
+
+  <button class="eat">Eat</button>
+  <button class="play">Play</button>
+  <button class="sleep">Sleep</button>
+  <button class="toilet">Toilet</button>
+  <button class="hunt">Hunt</button>
+  <button class="release">Release</button>
+<button class="train">Enter Training 🏟️</button>
+
+
+
+
+
+`;
+
+
+
+  const barTexts = card.querySelectorAll(".bar-text");
+const [hungerBar, happinessBar, energyBar, bladderBar] =
+  card.querySelectorAll(".bar-inner");
+
+const updateBars = () => {
+  hungerBar.style.width = pet.hunger + "%";
+  happinessBar.style.width = pet.happiness + "%";
+  energyBar.style.width = pet.energy + "%";
+  bladderBar.style.width = pet.bladder + "%";
+
+  barTexts[0].textContent = pet.hunger + "%";
+  barTexts[1].textContent = pet.happiness + "%";
+  barTexts[2].textContent = pet.energy + "%";
+  barTexts[3].textContent = pet.bladder + "%";
+};
+
+
+  card.querySelector(".eat").onclick = () => {
+    pet.eat();
+    updateBars();
+    savePetToDB(pet);
+  };
+
+  card.querySelector(".play").onclick = () => {
+    pet.play();
+    updateBars();
+    savePetToDB(pet);
+  };
+
+  card.querySelector(".sleep").onclick = () => {
+    pet.sleep();
+    updateBars();
+    savePetToDB(pet);
+  };
+
+ card.querySelector(".hunt").onclick = async () => {
+  notice.textContent = `${pet.name} is hunting...`;
+
+  const result = await pet.hunt();
+
+  if (result.success) {
+    notice.textContent = `✅ ${result.message}`;
+  } else {
+    notice.textContent = `❌ ${result.message}`;
+  }
+
+  updateBars();
+};
+
+
+
+card.querySelector(".toilet").onclick = () => {
+  pet.toilet();
+  updateBars();
+  savePetToDB(pet);
+};
+
+const notice = card.querySelector(".notice");
+
+card.querySelector(".release").onclick = async () => {
+  const confirmRelease = confirm(`Apakah kamu yakin ingin melepas ${pet.name}?`);
+  if (!confirmRelease) return;
+
+  try {
+   
+    const response = await fetch(`http://localhost:3000/api/pets/${pet.name}`, {
+      method: 'DELETE'
+    });
+
+    if (response.ok) {
+     
+      const index = pets.indexOf(pet);
+      if (index > -1) {
+        pets.splice(index, 1);
+      }
+      
+      
+      card.remove();
+      
+      
+      if (typeof refreshArena === "function") refreshArena();
+      
+      console.log(`${pet.name} berhasil dihapus.`);
+    } else {
+      alert("Gagal menghapus pet dari database.");
+    }
+  } catch (err) {
+    console.error("Koneksi ke server gagal:", err);
+    alert("Server tidak merespon. Pet hanya terhapus sementara di layar.");
+    
+    card.remove();
+  }
+};
+
+card.querySelector(".train").onclick = () => {
+  pet.inTrainingArena = true;
+  notice.textContent = `${pet.name} entered Training Arena 🏟️`;
+  refreshArena();
+};
+
+
+
+  updateBars();
+  petContainer.appendChild(card);
+
+  setInterval(() => {
+  pet.tick();
+  updateBars();
+}, 5000); 
+
+}
+
+function searchMagicFood(petName) {
+  return new Promise((resolve, reject) => {
+    const time = Math.floor(Math.random() * 2000) + 1000; 
+    const success = Math.random() > 0.3; 
+
+    console.log(`${petName} is hunting...`);
+
+    setTimeout(() => {
+      if (success) {
+        const power = Math.floor(Math.random() * 20) + 10; 
+        resolve({
+          message: `${petName} found magic food!`,
+          power
+        });
+      } else {
+        reject(`${petName} didn't find any magic food!`);
+      }
+    }, time);
+  });
+}
+
+
+
+
+Pet.prototype.train = function () {
+  if (!this.inTrainingArena) {
+    return `${this.name} is not in Training Arena`;
+  }
+
+  this.energy -= 10;
+  this.hunger += 5;
+  this.happiness += 5;
+  this.power += 10;
+
+  this.clamp();
+  return `${this.name} trained! Power +10 💪`;
+};
+
+function refreshArena() {
+  const list = document.getElementById("trainingList");
+  const a = document.getElementById("battleA");
+  const b = document.getElementById("battleB");
+
+  list.innerHTML = "";
+  a.innerHTML = "";
+  b.innerHTML = "";
+
+  pets.filter(p => p.inTrainingArena).forEach(pet => {
+    const li = document.createElement("li");
+
+    const text = document.createElement("span");
+    text.textContent = `${pet.name} | Power: ${pet.power}`;
+
+    const trainBtn = document.createElement("button");
+    trainBtn.textContent = "Train 💪";
+    trainBtn.onclick = () => {
+      alert(pet.train());
+      refreshArena();
+    };
+
+    li.appendChild(text);
+    li.appendChild(trainBtn);
+    list.appendChild(li);
+
+    a.add(new Option(pet.name, pet.name));
+    b.add(new Option(pet.name, pet.name));
+  });
+}
+
+const battleA = document.getElementById("battleA");
+const battleB = document.getElementById("battleB");
+
+
+document.getElementById("startBattle").onclick = () => {
+  const petA = pets.find(p => p.name === battleA.value);
+  const petB = pets.find(p => p.name === battleB.value);
+
+  if (!petA || !petB) return alert("Select pets first!");
+  if (petA === petB) return alert("Choose different pets!");
+
+  let log = "";
+
+  if (petA.power > petB.power) {
+    log = `🏆 ${petA.name} defeated ${petB.name}`;
+    petA.power += 5;
+    petB.energy -= 10;
+  } else if (petB.power > petA.power) {
+    log = `🏆 ${petB.name} defeated ${petA.name}`;
+    petB.power += 5;
+    petA.energy -= 10;
+  } else {
+    log = `🤝 ${petA.name} vs ${petB.name} ended in a draw`;
+  }
+
+  const li = document.createElement("li");
+  li.textContent = log;
+  document.getElementById("battleLogs").prepend(li);
+
+  refreshArena();
+};
+
+
+async function savePetToDB(pet) {
+  try {
+    await fetch(`http://localhost:3000/api/pets/${pet.name}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        hunger: pet.hunger,
+        happiness: pet.happiness,
+        energy: pet.energy,
+        bladder: pet.bladder,
+        power: pet.power
+      })
+    });
+  } catch (err) {
+    console.error("Gagal auto-save:", err);
+  }
+}
+
+const toggleDark =
+document.getElementById("toggleDark")
+toggleDark.addEventListener("click", ()=> {
+  document.body.classList.toggle("dark");
+  toggleDark.textContent =
+  document.body.classList.contains("dark")
+    ? "☀️Light Mode"
+    : "🌙Dark Mode";
+});
+
+if(localStorage.getItem("darkMode") === "on") {
+  document.body.classList.add("dark");
+  toggleDark.textContent = "☀️Light Mode";
+
+  toggleDark.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+    const isDark = document.body.classList.contains("dark");
+    localStorage.setitem("darkMode", isDark ? "on" : "off");
+    toggleDark.textContent = isDark ? "☀️Light Mode" : "🌙Dark Mode";
+
+  });
+}
+
+window.onload = async () => {
+  try {
+    const response = await fetch('http://localhost:3000/api/pets');
+    const savedPets = await response.json();
+
+    savedPets.forEach(data => {
+      let pet;
+     
+      if (data.type === "Snake") pet = new Snake(data.name);
+      else if (data.type === "Tiger") pet = new Tiger(data.name);
+      else if (data.type === "Monkey") pet = new Monkey(data.name);
+
+    
+      pet.hunger = data.hunger;
+      pet.happiness = data.happiness;
+      pet.energy = data.energy;
+      pet.bladder = data.bladder;
+      pet.power = data.power;
+
+      pets.push(pet);
+      renderPet(pet);
+    });
+  } catch (err) {
+    console.log("Belum ada data pet di database.");
+  }
+};
+
+</script>
+
+<footer>
+  
+</footer>
+</html>
